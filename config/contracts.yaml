@@ -1,0 +1,23 @@
+contractor_types:
+  local:
+    display_name: "Local Contractor"
+    currency: "NGN"
+    withholding_tax_rate: 0.05
+    
+  regional:
+    display_name: "Regional Contractor"
+    currency: "USD"
+    withholding_tax_rate: 0.10
+
+contract_structures:
+  fixed_base:
+    display_name: "Fixed-Base Contract"
+    has_base_payment: true
+    
+  flexible:
+    display_name: "Flexible Contract"
+    has_base_payment: false
+    
+  fixed:
+    display_name: "Fixed Contract"
+    has_base_payment: true
