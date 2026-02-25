@@ -1,4 +1,4 @@
-# Dev-Afrique Payroll
+# Advanced Payroll
 
 Payroll calculation system with Harvest time tracking integration.
 

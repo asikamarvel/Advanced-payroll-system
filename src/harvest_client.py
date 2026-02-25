@@ -19,7 +19,7 @@ class HarvestClient:
         self.headers = {
             "Authorization": f"Bearer {self.access_token}",
             "Harvest-Account-Id": self.account_id,
-            "User-Agent": "Dev-Afrique Payroll",
+            "User-Agent": "Advanced Payroll",
             "Content-Type": "application/json"
         }
     

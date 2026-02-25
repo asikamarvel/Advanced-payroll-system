@@ -1,4 +1,4 @@
-"""Dev-Afrique Payroll System."""
+"""Advanced Payroll System."""
 
 from .calculator_v2 import PayrollCalculator, PayrollBreakdown, HoursBreakdown, StaffMember
 from .harvest_client import HarvestClient, MockHarvestClient, get_harvest_client

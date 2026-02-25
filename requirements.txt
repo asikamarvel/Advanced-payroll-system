@@ -1,4 +1,4 @@
-# Dev-Afrique Payroll System - Requirements
+# Advanced Payroll System - Requirements
 
 # Core dependencies
 requests>=2.28.0

@@ -1,4 +1,4 @@
-# Projects Configuration - Dev-Afrique Payroll System
+# Projects Configuration - Advanced Payroll System
 # Maps project names to their billing type and geography classification
 
 # Project Classification:
@@ -57,7 +57,7 @@ projects:
     billable_type: "non_billable"
     geography: "local"
     
-  "Dev-Afrique Internal Admin 2026":
+  "Advanced Internal Admin 2026":
     billable_type: "non_billable"
     geography: "local"
     

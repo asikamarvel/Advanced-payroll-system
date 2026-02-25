@@ -1,4 +1,4 @@
-"""Dev-Afrique Payroll System."""
+"""Advanced Payroll System."""
 
 import os
 from pathlib import Path
@@ -294,7 +294,7 @@ def view_config():
 
 if __name__ == '__main__':
     print("\n" + "="*50)
-    print("DEV-AFRIQUE PAYROLL")
+    print("ADVANCED PAYROLL")
     print("="*50)
     print("\nServer: http://localhost:5000")
     print("Press Ctrl+C to stop")
