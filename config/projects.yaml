@@ -60,7 +60,11 @@ projects:
   "Advanced Internal Admin 2026":
     billable_type: "non_billable"
     geography: "local"
-    
+
+  "Dev-Afrique Internal Admin 2026":
+    billable_type: "non_billable"
+    geography: "local"
+
   "Policy Vault Project":
     billable_type: "non_billable"
     geography: "local"

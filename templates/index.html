@@ -219,7 +219,7 @@
         .results-table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 1200px;
+            min-width: 1800px;
         }
 
         .results-table th {
@@ -261,9 +261,14 @@
             color: #ffc107;
         }
 
-        .currency {
-            font-family: 'Courier New', monospace;
-            text-align: right;
+        .badge-ngn {
+            background: rgba(0, 255, 136, 0.2);
+            color: #00ff88;
+        }
+
+        .badge-usd {
+            background: rgba(0, 136, 255, 0.2);
+            color: #0088ff;
         }
 
         .positive {
@@ -288,15 +293,253 @@
             display: block;
         }
 
+        /* Staff Card Styles */
+        .staff-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .staff-card {
+            background: rgba(255,255,255,0.03);
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+            overflow: hidden;
+        }
+
+        .staff-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: rgba(0, 212, 255, 0.1);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .staff-header h3 {
+            margin: 0;
+            color: #00d4ff;
+            font-size: 1.1rem;
+        }
+
+        .staff-meta {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .staff-meta span {
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        .staff-body {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1px;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .card-section {
+            padding: 15px;
+            background: rgba(20, 20, 40, 0.8);
+        }
+
+        .card-section h4 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #666;
+            margin: 0 0 10px 0;
+            padding-bottom: 5px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .hours-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .hour-item {
+            background: rgba(255,255,255,0.03);
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .hour-item .label {
+            font-size: 0.7rem;
+            color: #666;
+            text-transform: uppercase;
+        }
+
+        .hour-item .value {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .hour-item .threshold {
+            font-size: 0.7rem;
+            color: #888;
+        }
+
+        .hour-item .extra {
+            color: #00ff88;
+            font-size: 0.8rem;
+        }
+
+        .rates-display {
+            font-size: 0.75rem;
+            color: #666;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed rgba(255,255,255,0.1);
+        }
+
+        .project-list {
+            font-size: 0.8rem;
+            color: #aaa;
+        }
+
+        .project-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            border-bottom: 1px dotted rgba(255,255,255,0.05);
+        }
+
+        .project-item:last-child {
+            border-bottom: none;
+        }
+
+        .project-item .name {
+            color: #888;
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 180px;
+        }
+
+        .project-item .hours {
+            color: #00d4ff;
+            font-family: monospace;
+        }
+
+        .project-item .geo {
+            font-size: 0.65rem;
+            color: #666;
+            margin-left: 5px;
+        }
+
+        .calc-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            font-size: 0.85rem;
+        }
+
+        .calc-row .label {
+            color: #888;
+        }
+
+        .calc-row .value {
+            font-family: monospace;
+            color: #fff;
+        }
+
+        .calc-row.highlight {
+            background: rgba(0, 212, 255, 0.1);
+            margin: 5px -10px;
+            padding: 8px 10px;
+            border-radius: 5px;
+        }
+
+        .calc-row.highlight .value {
+            color: #00d4ff;
+            font-weight: bold;
+        }
+
+        .calc-row.total {
+            border-top: 1px solid rgba(255,255,255,0.2);
+            margin-top: 5px;
+            padding-top: 10px;
+        }
+
+        .calc-row.total .value {
+            font-weight: bold;
+        }
+
+        .net-pay-section {
+            background: rgba(0, 255, 136, 0.1) !important;
+            text-align: center;
+        }
+
+        .net-pay-section .net-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #00ff88;
+            font-family: monospace;
+        }
+
+        .net-pay-section .net-label {
+            font-size: 0.75rem;
+            color: #888;
+            text-transform: uppercase;
+        }
+
         .actions-bar {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
         }
 
         .actions-bar h2 {
             color: #00d4ff;
+        }
+
+        .currency-toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.05);
+            padding: 8px 15px;
+            border-radius: 25px;
+        }
+
+        .currency-toggle span {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .toggle-btn {
+            display: flex;
+            background: rgba(0,0,0,0.3);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .toggle-btn button {
+            padding: 8px 20px;
+            border: none;
+            background: transparent;
+            color: #888;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .toggle-btn button.active {
+            background: linear-gradient(135deg, #00d4ff 0%, #00ff88 100%);
+            color: #1a1a2e;
+        }
+
+        .toggle-btn button:hover:not(.active) {
+            color: #fff;
         }
 
         footer {
@@ -373,6 +616,13 @@
         <section class="results-section" id="results">
             <div class="actions-bar">
                 <h2>Payroll Results - <span id="periodLabel"></span></h2>
+                <div class="currency-toggle">
+                    <span>Display in:</span>
+                    <div class="toggle-btn">
+                        <button id="btnNGN" class="active" onclick="toggleCurrency('NGN')">NGN ₦</button>
+                        <button id="btnUSD" onclick="toggleCurrency('USD')">USD $</button>
+                    </div>
+                </div>
                 <div>
                     <button class="btn btn-primary" onclick="downloadReport()">
                         Download Excel Report
@@ -389,8 +639,24 @@
                     <div class="label">Staff Members</div>
                 </div>
                 <div class="summary-card">
+                    <div class="value" id="deliveringProjects">0</div>
+                    <div class="label">Delivering Projects</div>
+                </div>
+                <div class="summary-card">
                     <div class="value" id="totalHours">0</div>
                     <div class="label">Total Hours</div>
+                </div>
+                <div class="summary-card" style="border-left: 3px solid #00d4ff;">
+                    <div class="value" id="billableHours">0</div>
+                    <div class="label">Billable Hours</div>
+                </div>
+                <div class="summary-card" style="border-left: 3px solid #888;">
+                    <div class="value" id="nonBillableHours">0</div>
+                    <div class="label">Non-Billable Hours</div>
+                </div>
+                <div class="summary-card" style="border-left: 3px solid #00ff88;">
+                    <div class="value positive" id="extraBillableHours">0</div>
+                    <div class="label">Extra Billable Hours</div>
                 </div>
                 <div class="summary-card">
                     <div class="value" id="totalGross">₦0</div>
@@ -406,34 +672,8 @@
                 </div>
             </div>
 
-            <div class="results-table-wrapper">
-                <table class="results-table">
-                    <thead>
-                        <tr>
-                            <th rowspan="2">Name</th>
-                            <th rowspan="2">Cadre</th>
-                            <th rowspan="2">Type</th>
-                            <th colspan="3" style="background: #2a2a3e; border-bottom: 1px solid #444;">Hours</th>
-                            <th colspan="4" style="background: #1a3a2a; border-bottom: 1px solid #444;">Income</th>
-                            <th colspan="3" style="background: #3a1a2a; border-bottom: 1px solid #444;">Deductions</th>
-                            <th rowspan="2" style="background: #1a2a3a;">Net Pay</th>
-                        </tr>
-                        <tr>
-                            <th>Total</th>
-                            <th>Billable</th>
-                            <th>Non-Bill</th>
-                            <th>Base Pay</th>
-                            <th>Local Bill</th>
-                            <th>Reg. Bill</th>
-                            <th>Gross</th>
-                            <th>WHT</th>
-                            <th>HMO</th>
-                            <th>Total</th>
-                        </tr>
-                    </thead>
-                    <tbody id="resultsBody">
-                    </tbody>
-                </table>
+            <div class="staff-cards" id="staffCards">
+                <!-- Staff cards will be rendered here by JavaScript -->
             </div>
         </section>
 
@@ -453,14 +693,29 @@
         const errorMsg = document.getElementById('errorMsg');
 
         let selectedFile = null;
+        let payrollData = null;
+        let exchangeRate = 1550;
+        let displayCurrency = 'NGN';
 
-        // Set OANDA date on page load
-        (function() {
+        // Set OANDA date on page load and fetch live exchange rate
+        (async function() {
             const today = new Date();
             const dd = String(today.getDate()).padStart(2, '0');
             const mm = String(today.getMonth() + 1).padStart(2, '0');
             const yyyy = today.getFullYear();
-            document.getElementById('rateSource').textContent = `(oanda.com ${dd}/${mm}/${yyyy})`;
+            document.getElementById('rateSource').textContent = `(${dd}/${mm}/${yyyy})`;
+
+            // Fetch live exchange rate
+            try {
+                const response = await fetch('/api/exchange-rate');
+                const data = await response.json();
+                if (data.rate) {
+                    exchangeRate = data.rate;
+                    document.getElementById('exchangeRate').textContent = `₦${exchangeRate.toLocaleString()} = $1`;
+                }
+            } catch (e) {
+                console.log('Using fallback exchange rate');
+            }
         })();
 
         // Drag and drop handlers
@@ -541,46 +796,221 @@
         });
 
         function displayResults(data) {
+            // Store data for currency toggle
+            payrollData = data;
+            exchangeRate = data.exchange_rate || 1550;
+            displayCurrency = 'NGN';
+
+            // Reset toggle buttons
+            document.getElementById('btnNGN').classList.add('active');
+            document.getElementById('btnUSD').classList.remove('active');
+
             // Update summary
             document.getElementById('periodLabel').textContent = data.period;
             document.getElementById('totalStaff').textContent = data.staff_count;
+            document.getElementById('deliveringProjects').textContent = data.totals.delivering_projects || 0;
             document.getElementById('totalHours').textContent = (data.totals.total_hours || 0).toFixed(1);
-            document.getElementById('totalGross').textContent = formatCurrency(data.totals.gross_pay || 0, 'NGN');
-            document.getElementById('totalDeductions').textContent = formatCurrency(data.totals.total_deductions || 0, 'NGN');
-            document.getElementById('totalNet').textContent = formatCurrency(data.totals.net_pay || 0, 'NGN');
-            document.getElementById('exchangeRate').textContent = `₦${(data.exchange_rate || 1550).toLocaleString()} = $1`;
+            document.getElementById('billableHours').textContent = (data.totals.billable_hours || 0).toFixed(1);
+            document.getElementById('nonBillableHours').textContent = (data.totals.non_billable_hours || 0).toFixed(1);
+            document.getElementById('extraBillableHours').textContent = (data.totals.extra_billable_hours || 0).toFixed(1);
+            document.getElementById('exchangeRate').textContent = `₦${exchangeRate.toLocaleString()} = $1`;
 
-            // Build table rows
-            const tbody = document.getElementById('resultsBody');
-            tbody.innerHTML = '';
+            renderWithCurrency('NGN');
+            results.classList.add('show');
+        }
+
+        function renderWithCurrency(currency) {
+            if (!payrollData) return;
+
+            const data = payrollData;
+            const rate = exchangeRate;
+
+            // Calculate totals in target currency
+            let totalGross = 0;
+            let totalDeductions = 0;
+            let totalNet = 0;
 
             data.results.forEach(r => {
-                const row = document.createElement('tr');
-                row.innerHTML = `
-                    <td><strong>${r.name}</strong></td>
-                    <td>${r.cadre}</td>
-                    <td><span class="badge badge-${r.contractor_type.toLowerCase()}">${r.contractor_type}</span></td>
-                    <td>${(r.total_hours || 0).toFixed(1)}</td>
-                    <td>${(r.billable_hours || 0).toFixed(1)}</td>
-                    <td>${(r.non_billable_hours || 0).toFixed(1)}</td>
-                    <td class="currency">${formatCurrency(r.base_payment || 0, r.currency)}</td>
-                    <td class="currency">${formatCurrency(r.local_billable_fees || 0, r.currency)}</td>
-                    <td class="currency">${formatCurrency(r.regional_billable_fees || 0, r.currency)}</td>
-                    <td class="currency" style="background: rgba(78, 205, 196, 0.1);"><strong>${formatCurrency(r.gross_pay || 0, r.currency)}</strong></td>
-                    <td class="currency negative">${formatCurrency(r.withholding_tax || 0, r.currency)}</td>
-                    <td class="currency negative">${formatCurrency(r.hmo_deduction || 0, r.currency)}</td>
-                    <td class="currency negative">${formatCurrency(r.total_deductions || 0, r.currency)}</td>
-                    <td class="currency positive" style="background: rgba(78, 205, 196, 0.15);"><strong>${formatCurrency(r.net_pay || 0, r.currency)}</strong></td>
-                `;
-                tbody.appendChild(row);
+                let gross = r.gross_pay || 0;
+                let deductions = r.total_deductions || 0;
+                let net = r.net_pay || 0;
+
+                if (r.currency === 'NGN' && currency === 'USD') {
+                    gross = gross / rate;
+                    deductions = deductions / rate;
+                    net = net / rate;
+                } else if (r.currency === 'USD' && currency === 'NGN') {
+                    gross = gross * rate;
+                    deductions = deductions * rate;
+                    net = net * rate;
+                }
+
+                totalGross += gross;
+                totalDeductions += deductions;
+                totalNet += net;
             });
 
-            results.classList.add('show');
+            // Update summary cards
+            document.getElementById('totalGross').textContent = formatCurrency(totalGross, currency);
+            document.getElementById('totalDeductions').textContent = formatCurrency(totalDeductions, currency);
+            document.getElementById('totalNet').textContent = formatCurrency(totalNet, currency);
+
+            // Build staff cards
+            const cardsContainer = document.getElementById('staffCards');
+            cardsContainer.innerHTML = '';
+
+            data.results.forEach(r => {
+                // Convert values if needed
+                let localRate = r.local_hourly_rate || 0;
+                let regionalRate = r.regional_hourly_rate || 0;
+                let extraLocalFees = r.extra_local_fees || 0;
+                let extraRegionalFees = r.extra_regional_fees || 0;
+                let totalExtraFees = r.total_extra_fees || 0;
+                let basePay = r.base_payment || 0;
+                let grossPay = r.gross_pay || 0;
+                let wht = r.withholding_tax || 0;
+                let hmo = r.hmo_deduction || 0;
+                let totalDed = r.total_deductions || 0;
+                let netPay = r.net_pay || 0;
+
+                if (r.currency === 'NGN' && currency === 'USD') {
+                    localRate /= rate; regionalRate /= rate;
+                    extraLocalFees /= rate; extraRegionalFees /= rate; totalExtraFees /= rate;
+                    basePay /= rate; grossPay /= rate;
+                    wht /= rate; hmo /= rate; totalDed /= rate; netPay /= rate;
+                } else if (r.currency === 'USD' && currency === 'NGN') {
+                    localRate *= rate; regionalRate *= rate;
+                    extraLocalFees *= rate; extraRegionalFees *= rate; totalExtraFees *= rate;
+                    basePay *= rate; grossPay *= rate;
+                    wht *= rate; hmo *= rate; totalDed *= rate; netPay *= rate;
+                }
+
+                const billableExtra = r.billable_hours - r.base_billable_hours;
+                const hasExtra = billableExtra > 0;
+
+                // Build project lists
+                const billableProjectsHtml = (r.billable_projects || []).map(p =>
+                    `<div class="project-item"><span class="name">${p.name}</span><span class="hours">${p.hours.toFixed(1)}h</span><span class="geo">${p.geography === 'regional' ? 'R' : 'L'}</span></div>`
+                ).join('') || '<div style="color:#666;font-size:0.75rem;">No billable projects</div>';
+
+                const nonBillableProjectsHtml = (r.non_billable_projects || []).map(p =>
+                    `<div class="project-item"><span class="name">${p.name}</span><span class="hours">${p.hours.toFixed(1)}h</span></div>`
+                ).join('') || '<div style="color:#666;font-size:0.75rem;">No non-billable projects</div>';
+
+                const card = document.createElement('div');
+                card.className = 'staff-card';
+                card.innerHTML = `
+                    <div class="staff-header">
+                        <h3>${r.name}</h3>
+                        <div class="staff-meta">
+                            <span>${r.cadre}</span>
+                            <span class="badge badge-${r.currency.toLowerCase()}">${r.currency}</span>
+                            <span>${r.contractor_type}</span>
+                        </div>
+                    </div>
+                    <div class="staff-body">
+                        <div class="card-section">
+                            <h4>Hours Distribution</h4>
+                            <div class="hours-grid">
+                                <div class="hour-item">
+                                    <div class="label">Billable</div>
+                                    <div class="value">${r.billable_hours.toFixed(1)} <span class="threshold">/ ${r.base_billable_hours} hrs</span></div>
+                                    ${hasExtra ? `<div class="extra">+${billableExtra.toFixed(1)} extra</div>` : ''}
+                                </div>
+                                <div class="hour-item">
+                                    <div class="label">Non-Billable</div>
+                                    <div class="value">${r.non_billable_hours.toFixed(1)} <span class="threshold">/ ${r.base_non_billable_hours} hrs</span></div>
+                                </div>
+                            </div>
+                            <div class="rates-display">
+                                Rates: Local ${formatCurrency(localRate, currency)}/hr | Regional ${formatCurrency(regionalRate, currency)}/hr
+                            </div>
+                        </div>
+                        <div class="card-section">
+                            <h4>Billable Projects</h4>
+                            <div class="project-list">${billableProjectsHtml}</div>
+                        </div>
+                        <div class="card-section">
+                            <h4>Non-Billable Projects</h4>
+                            <div class="project-list">${nonBillableProjectsHtml}</div>
+                        </div>
+                        <div class="card-section">
+                            <h4>Extra Billable Calculation</h4>
+                            <div class="calc-row">
+                                <span class="label">Local Extra: ${r.extra_local_billable.toFixed(1)} hrs × ${formatCurrency(localRate, currency)}</span>
+                                <span class="value">${formatCurrency(extraLocalFees, currency)}</span>
+                            </div>
+                            <div class="calc-row">
+                                <span class="label">Regional Extra: ${r.extra_regional_billable.toFixed(1)} hrs × ${formatCurrency(regionalRate, currency)}</span>
+                                <span class="value">${formatCurrency(extraRegionalFees, currency)}</span>
+                            </div>
+                            <div class="calc-row total">
+                                <span class="label">Total Extra Fees</span>
+                                <span class="value positive">${formatCurrency(totalExtraFees, currency)}</span>
+                            </div>
+                        </div>
+                        <div class="card-section">
+                            <h4>Compensation</h4>
+                            <div class="calc-row">
+                                <span class="label">Base Salary</span>
+                                <span class="value">${formatCurrency(basePay, currency)}</span>
+                            </div>
+                            <div class="calc-row">
+                                <span class="label">+ Extra Billable Fees</span>
+                                <span class="value positive">${formatCurrency(totalExtraFees, currency)}</span>
+                            </div>
+                            <div class="calc-row highlight">
+                                <span class="label">= Gross Compensation</span>
+                                <span class="value">${formatCurrency(grossPay, currency)}</span>
+                            </div>
+                        </div>
+                        <div class="card-section">
+                            <h4>Deductions</h4>
+                            <div class="calc-row">
+                                <span class="label">WHT (Tax)</span>
+                                <span class="value negative">-${formatCurrency(wht, currency)}</span>
+                            </div>
+                            <div class="calc-row">
+                                <span class="label">HMO</span>
+                                <span class="value negative">-${formatCurrency(hmo, currency)}</span>
+                            </div>
+                            <div class="calc-row total">
+                                <span class="label">Total Deductions</span>
+                                <span class="value negative">-${formatCurrency(totalDed, currency)}</span>
+                            </div>
+                        </div>
+                        <div class="card-section net-pay-section">
+                            <div class="net-label">Net Pay</div>
+                            <div class="net-value">${formatCurrency(netPay, currency)}</div>
+                        </div>
+                    </div>
+                `;
+                cardsContainer.appendChild(card);
+            });
+        }
+
+        function toggleCurrency(currency) {
+            displayCurrency = currency;
+
+            // Update toggle buttons
+            document.getElementById('btnNGN').classList.toggle('active', currency === 'NGN');
+            document.getElementById('btnUSD').classList.toggle('active', currency === 'USD');
+
+            renderWithCurrency(currency);
         }
 
         function formatCurrency(amount, currency) {
             const symbols = { NGN: '₦', USD: '$', EUR: '€', GBP: '£' };
             const symbol = symbols[currency] || currency + ' ';
+
+            // Abbreviate large numbers for better display
+            if (Math.abs(amount) >= 1000000) {
+                return symbol + (amount / 1000000).toFixed(2) + 'M';
+            } else if (Math.abs(amount) >= 100000) {
+                return symbol + (amount / 1000).toFixed(1) + 'K';
+            } else if (Math.abs(amount) >= 10000) {
+                return symbol + (amount / 1000).toFixed(2) + 'K';
+            }
             return symbol + amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         }
 

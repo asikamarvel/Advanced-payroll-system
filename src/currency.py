@@ -1,7 +1,6 @@
 """Currency conversion utilities."""
 
 import requests
-import os
 from datetime import datetime, timedelta
 from decimal import Decimal, ROUND_HALF_UP
 import yaml
@@ -9,19 +8,41 @@ from pathlib import Path
 
 
 class CurrencyConverter:
-    
-    OANDA_API_URL = "https://www.oanda.com/rates/api/v2/rates/spot.json"
-    
-    def __init__(self, api_key: str = None, config_dir: str = None, cache_duration_hours: int = 24):
-        self.api_key = api_key or os.getenv("OANDA_API_KEY")
+
+    def __init__(self, config_dir: str = None, cache_duration_hours: int = 24):
         self.cache_duration = timedelta(hours=cache_duration_hours)
         self._rate_cache = {}
         self._cache_timestamp = None
         self.fallback_rate = 1550.00
-        
+        self._manual_rate = None
+        self.config_dir = config_dir
+
         if config_dir:
             self._load_fallback_rate(config_dir)
-    
+            self._load_manual_rate(config_dir)
+
+    def _load_manual_rate(self, config_dir: str):
+        """Load manual rate from settings if configured."""
+        try:
+            config_path = Path(config_dir) / "settings.yaml"
+            if config_path.exists():
+                with open(config_path, "r") as f:
+                    settings = yaml.safe_load(f) or {}
+                if settings.get("exchange_rate_mode") == "manual":
+                    self._manual_rate = settings.get("manual_exchange_rate")
+        except Exception:
+            pass
+
+    def set_manual_rate(self, rate: float):
+        """Set a manual exchange rate override."""
+        self._manual_rate = rate
+
+    def clear_manual_rate(self):
+        """Clear manual rate and use auto-fetch."""
+        self._manual_rate = None
+        self._rate_cache = {}
+        self._cache_timestamp = None
+
     def _load_fallback_rate(self, config_dir: str):
         try:
             config_path = Path(config_dir) / "deductions.yaml"
@@ -30,27 +51,22 @@ class CurrencyConverter:
             self.fallback_rate = config.get("currency", {}).get("fallback_rate", 1550.00)
         except Exception:
             pass
-    
+
     def _is_cache_valid(self) -> bool:
         if not self._cache_timestamp:
             return False
         return datetime.now() - self._cache_timestamp < self.cache_duration
-    
+
     def get_exchange_rate(self, from_currency: str = "NGN", to_currency: str = "USD") -> float:
+        # If manual rate is set, use it
+        if self._manual_rate is not None:
+            return self._manual_rate
+
         cache_key = f"{from_currency}_{to_currency}"
-        
+
         if self._is_cache_valid() and cache_key in self._rate_cache:
             return self._rate_cache[cache_key]
-        
-        if self.api_key:
-            try:
-                rate = self._fetch_oanda_rate(from_currency, to_currency)
-                self._rate_cache[cache_key] = rate
-                self._cache_timestamp = datetime.now()
-                return rate
-            except Exception:
-                pass
-        
+
         try:
             rate = self._fetch_free_rate(from_currency, to_currency)
             self._rate_cache[cache_key] = rate
@@ -58,32 +74,38 @@ class CurrencyConverter:
             return rate
         except Exception:
             pass
-        
+
         return self.fallback_rate
-    
-    def _fetch_oanda_rate(self, from_currency: str, to_currency: str) -> float:
-        headers = {"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"}
-        params = {"base": to_currency, "quote": from_currency}
-        
-        response = requests.get(self.OANDA_API_URL, headers=headers, params=params, timeout=10)
-        response.raise_for_status()
-        
-        data = response.json()
-        rate = data.get("quotes", [{}])[0].get("midpoint", self.fallback_rate)
-        return float(rate)
-    
+
+    def is_manual_mode(self) -> bool:
+        """Check if using manual exchange rate."""
+        return self._manual_rate is not None
+
     def _fetch_free_rate(self, from_currency: str, to_currency: str) -> float:
-        url = "https://api.exchangerate.host/convert"
-        params = {"from": to_currency, "to": from_currency, "amount": 1}
-        
-        response = requests.get(url, params=params, timeout=10)
-        response.raise_for_status()
-        
-        data = response.json()
-        if data.get("success"):
-            return float(data.get("result", self.fallback_rate))
-        
-        raise ValueError("API returned unsuccessful response")
+        """Try multiple free exchange rate APIs."""
+        # Try exchangerate-api.com (free tier)
+        try:
+            url = f"https://api.exchangerate-api.com/v4/latest/{to_currency}"
+            response = requests.get(url, timeout=10)
+            response.raise_for_status()
+            data = response.json()
+            if "rates" in data and from_currency in data["rates"]:
+                return float(data["rates"][from_currency])
+        except Exception:
+            pass
+
+        # Try frankfurter.app (free, no key needed)
+        try:
+            url = f"https://api.frankfurter.app/latest?from={to_currency}&to={from_currency}"
+            response = requests.get(url, timeout=10)
+            response.raise_for_status()
+            data = response.json()
+            if "rates" in data and from_currency in data["rates"]:
+                return float(data["rates"][from_currency])
+        except Exception:
+            pass
+
+        raise ValueError("All free APIs failed")
     
     def convert(self, amount: Decimal, from_currency: str = "NGN", to_currency: str = "USD", rate: float = None) -> Decimal:
         if rate is None:

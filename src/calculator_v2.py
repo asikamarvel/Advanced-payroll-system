@@ -25,6 +25,8 @@ class HoursBreakdown:
     total_billable_hours: float = 0.0
     non_billable_hours: float = 0.0
     base_billable_hours: float = 0.0
+    base_non_billable_hours: float = 0.0
+    total_base_hours: float = 0.0
     extra_local_billable_hours: float = 0.0
     extra_regional_billable_hours: float = 0.0
     extra_billable_hours: float = 0.0
@@ -95,17 +97,19 @@ class PayrollCalculator:
     
     def calculate_hours_breakdown(self, staff: StaffMember, hours_by_project: Dict[str, float]) -> HoursBreakdown:
         cadre_config = self.get_cadre_config(staff.cadre)
-        
+
         hours = HoursBreakdown()
         hours.base_billable_hours = cadre_config.get("base_billable_hours", 20)
-        
+        hours.base_non_billable_hours = cadre_config.get("base_non_billable_hours", 60)
+        hours.total_base_hours = cadre_config.get("total_base_hours", 80)
+
         for project_name, project_hours in hours_by_project.items():
             classification = self.get_project_classification(project_name)
             billable_type = classification.get("billable_type", "non_billable")
             geography = classification.get("geography", "local")
-            
+
             hours.total_hours += project_hours
-            
+
             if billable_type == "billable":
                 if geography == "regional":
                     hours.regional_billable_hours += project_hours
@@ -113,12 +117,14 @@ class PayrollCalculator:
                     hours.local_billable_hours += project_hours
             else:
                 hours.non_billable_hours += project_hours
-        
+
         hours.total_billable_hours = hours.local_billable_hours + hours.regional_billable_hours
-        
+
+        # Calculate extra billable hours (hours above threshold that get paid)
         if hours.total_billable_hours > hours.base_billable_hours:
             hours.extra_billable_hours = hours.total_billable_hours - hours.base_billable_hours
-            
+
+            # Distribute extra hours between local and regional (prioritize regional rate)
             if hours.regional_billable_hours > 0:
                 hours.extra_regional_billable_hours = min(hours.extra_billable_hours, hours.regional_billable_hours)
                 remaining_extra = hours.extra_billable_hours - hours.extra_regional_billable_hours
@@ -126,7 +132,7 @@ class PayrollCalculator:
                     hours.extra_local_billable_hours = remaining_extra
             else:
                 hours.extra_local_billable_hours = hours.extra_billable_hours
-        
+
         return hours
     
     def calculate_payroll(self, staff: StaffMember, hours_by_project: Dict[str, float], period: str = "") -> PayrollBreakdown:
@@ -157,12 +163,23 @@ class PayrollCalculator:
         if staff.contract_structure == "fixed_base":
             payroll.base_payment = base_payment_amount
             payroll.calculation_notes.append(f"Base: {payroll.base_payment} {currency}")
-            
-            if hours.extra_local_billable_hours > 0:
-                payroll.local_billable_fees = local_rate * Decimal(str(hours.extra_local_billable_hours))
-            
-            if hours.extra_regional_billable_hours > 0:
-                payroll.regional_billable_fees = regional_rate * Decimal(str(hours.extra_regional_billable_hours))
+
+            # Principals: ALL billable hours count (base + extra), not just extra
+            if staff.cadre == "principal":
+                if hours.local_billable_hours > 0:
+                    payroll.local_billable_fees = local_rate * Decimal(str(hours.local_billable_hours))
+
+                if hours.regional_billable_hours > 0:
+                    payroll.regional_billable_fees = regional_rate * Decimal(str(hours.regional_billable_hours))
+
+                payroll.calculation_notes.append("Principal: All billable hours paid")
+            else:
+                # Other cadres: only extra hours above base threshold
+                if hours.extra_local_billable_hours > 0:
+                    payroll.local_billable_fees = local_rate * Decimal(str(hours.extra_local_billable_hours))
+
+                if hours.extra_regional_billable_hours > 0:
+                    payroll.regional_billable_fees = regional_rate * Decimal(str(hours.extra_regional_billable_hours))
         
         elif staff.contract_structure == "flexible":
             payroll.base_payment = Decimal("0")
